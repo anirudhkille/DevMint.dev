@@ -75,7 +75,7 @@ export function GradientGenerator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <Card>
+      <Card className="min-w-0">
         <CardHeader>
           <CardTitle className="text-lg">Controls</CardTitle>
         </CardHeader>
@@ -161,7 +161,7 @@ export function GradientGenerator() {
         </CardContent>
       </Card>
 
-      <div className="space-y-6">
+      <div className="min-w-0 space-y-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-lg">Preview</CardTitle>

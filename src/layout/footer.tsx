@@ -11,7 +11,7 @@ export function Footer() {
           <Link
             target="_blank"
             href="https://anirudhkille.com"
-            className="hover:text-primary hover:underline"
+            className="hover:text-primary inline-flex items-center py-0.5 hover:underline"
           >
             Anirudh Kille
           </Link>

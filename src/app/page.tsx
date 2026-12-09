@@ -9,7 +9,7 @@ import { tools } from "@/config/site";
 export default function HomePage() {
   return (
     <>
-      <div className="relative flex h-140 w-full items-center justify-center bg-white px-5 dark:bg-black">
+      <div className="bg-background relative flex h-140 w-full items-center justify-center px-5">
         <div
           className={cn(
             "absolute inset-0",
@@ -18,7 +18,7 @@ export default function HomePage() {
             "dark:bg-[linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)]"
           )}
         />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white mask-[radial-gradient(ellipse_at_center,transparent_20%,black)] dark:bg-black"></div>
+        <div className="bg-background pointer-events-none absolute inset-0 flex items-center justify-center mask-[radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         <div className="relative z-10">
           <div className="mx-auto max-w-3xl text-center">
             <div className="border-border/50 bg-muted/50 text-muted-foreground animate-fade-in mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm backdrop-blur-sm">
@@ -70,18 +70,18 @@ export default function HomePage() {
       </div>
 
       <section className="container mx-auto px-4 pb-24">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-5xl">
           <div className="animate-fade-in-up mb-12 text-center">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Available Tools</h2>
             <p className="text-muted-foreground mt-2">Pick a tool and start working in seconds</p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {tools.map((tool, index) => (
               <Link
                 key={tool.href}
                 href={tool.href}
                 className="group animate-fade-in-up"
-                style={{ animationDelay: `${600 + index * 100}ms` }}
+                style={{ animationDelay: `${Math.min(index * 60, 480)}ms` }}
               >
                 <Card className="border-border/50 bg-card/50 hover:border-border hover:bg-card/80 hover:shadow-foreground/5 relative h-full overflow-hidden backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <CardHeader className="relative">

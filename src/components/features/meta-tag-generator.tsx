@@ -97,7 +97,7 @@ export function MetaTagGenerator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <Card>
+      <Card className="min-w-0">
         <CardHeader>
           <CardTitle className="text-lg">Tag Details</CardTitle>
         </CardHeader>
@@ -181,7 +181,7 @@ export function MetaTagGenerator() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="min-w-0">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Generated Code</CardTitle>
           <Button variant="outline" size="sm" onClick={copyToClipboard} disabled={!generatedCode}>

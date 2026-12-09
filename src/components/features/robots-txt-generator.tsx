@@ -106,9 +106,9 @@ export function RobotsTxtGenerator() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
           <CardTitle className="text-lg">Rules</CardTitle>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button onClick={() => addRule("user-agent")} variant="outline" size="sm" className="gap-1">
               <PlusIcon className="h-3 w-3" />
               User-agent

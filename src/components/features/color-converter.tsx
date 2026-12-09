@@ -265,14 +265,26 @@ export function ColorConverter() {
             ))}
           </div>
 
-          <div
-            className="space-y-2 rounded-lg border p-6"
-            style={{ backgroundColor: background, color: foreground }}
-          >
-            <p className="text-lg font-semibold">The quick brown fox jumps over the lazy dog.</p>
-            <p className="text-sm">
-              Normal text sample. Large text is 18.66px bold or 24px and above.
-            </p>
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-muted-foreground text-xs font-medium">Preview</span>
+              <span className="text-muted-foreground font-mono text-xs">
+                {foreground.toUpperCase()} on {background.toUpperCase()}
+              </span>
+            </div>
+            <div
+              className="overflow-hidden rounded-lg border shadow-sm"
+              style={{ backgroundColor: background, color: foreground }}
+            >
+              <div className="space-y-2 p-6">
+                <p className="text-lg font-semibold">
+                  The quick brown fox jumps over the lazy dog.
+                </p>
+                <p className="text-sm">
+                  Normal text sample. Large text is 18.66px bold or 24px and above.
+                </p>
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>

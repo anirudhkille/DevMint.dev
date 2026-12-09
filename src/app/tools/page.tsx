@@ -14,7 +14,7 @@ export const metadata = generateMetadata({
 export default function ToolsPage() {
   return (
     <ToolPageLayout title="Developer Tools" description="Choose a tool to get started">
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {tools.map((tool) => (
           <Link key={tool.href} href={tool.href}>
             <Card className="hover:bg-accent/50 hover:border-accent-foreground/20 h-full transition-all">
