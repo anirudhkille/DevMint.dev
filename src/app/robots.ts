@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [],
     },
-    sitemap: "https://devmint.dev/sitemap.xml",
-    host: "https://devmint.dev",
+    sitemap: "https://dev-mint-dev.vercel.app/sitemap.xml",
+    host: "https://dev-mint-dev.vercel.app",
   };
 }

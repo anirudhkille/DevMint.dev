@@ -5,7 +5,7 @@ import { Footer } from "@/layout/footer";
 import { Header } from "@/layout/header";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://devmint.dev"),
+  metadataBase: new URL("https://dev-mint-dev.vercel.app"),
   title: "DevMint — Free Developer Tools",
   description:
     "A free collection of fast, privacy-friendly developer tools. Compress images, format JSON, generate QR codes and favicons, and more — all in your browser.",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   creator: "DevMint.dev",
   openGraph: {
     type: "website",
-    url: "https://devmint.dev",
+    url: "https://dev-mint-dev.vercel.app",
     title: "DevMint — Free Developer Tools",
     description:
       "A free collection of fast, privacy-friendly developer tools that run entirely in your browser.",

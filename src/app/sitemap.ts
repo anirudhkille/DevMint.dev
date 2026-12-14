@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { tools } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://devmint.dev";
+  const baseUrl = "https://dev-mint-dev.vercel.app";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

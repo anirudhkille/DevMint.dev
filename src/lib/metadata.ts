@@ -15,7 +15,7 @@ export function generateMetadata({
   keywords = [],
   image = "/og-image.png",
 }: GenerateMetaProps): Metadata {
-  const baseUrl = "https://devmint.dev";
+  const baseUrl = "https://dev-mint-dev.vercel.app";
   const fullUrl = `${baseUrl}${path}`;
 
   return {
@@ -28,7 +28,7 @@ export function generateMetadata({
       canonical: fullUrl,
     },
 
-    authors: [{ name: "DevMint.dev", url: "https://devmint.dev" }],
+    authors: [{ name: "DevMint.dev", url: "https://dev-mint-dev.vercel.app" }],
     creator: "DevMint.dev",
 
     openGraph: {
