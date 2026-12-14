@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,6 +6,12 @@ import { ArrowRightIcon, Sparkles } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
 import { cn } from "@/lib/utils";
 import { tools } from "@/config/site";
+
+export const metadata: Metadata = {
+  verification: {
+    google: "YVOV12qqhJ2yZXp3RRA6HHk-_YDMHPn4Hvyq7b4JBAM",
+  },
+};
 
 export default function HomePage() {
   return (
