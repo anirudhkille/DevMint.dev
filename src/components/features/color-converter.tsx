@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -100,7 +101,7 @@ export function ColorConverter() {
   const [hexInput, setHexInput] = useState("#6366f1");
   const [foreground, setForeground] = useState("#111827");
   const [background, setBackground] = useState("#ffffff");
-  const [copied, setCopied] = useState<string | null>(null);
+  const { copied, copy: copyToClipboard } = useCopyToClipboard();
 
   const rgb = hexToRgb(color) ?? { r: 0, g: 0, b: 0 };
   const hsl = rgbToHsl(rgb);
@@ -135,9 +136,7 @@ export function ColorConverter() {
   };
 
   const copy = async (value: string, id: string) => {
-    await navigator.clipboard.writeText(value);
-    setCopied(id);
-    setTimeout(() => setCopied(null), 2000);
+    await copyToClipboard(value, id);
   };
 
   return (

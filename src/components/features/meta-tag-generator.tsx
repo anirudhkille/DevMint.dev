@@ -3,6 +3,7 @@
 import type React from "react";
 
 import { useState, useMemo } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,7 +20,7 @@ function escapeAttribute(value: string): string {
 }
 
 export function MetaTagGenerator() {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -90,9 +91,7 @@ export function MetaTagGenerator() {
 
   const copyToClipboard = async () => {
     if (!generatedCode) return;
-    await navigator.clipboard.writeText(generatedCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    await copy(generatedCode, "output");
   };
 
   return (

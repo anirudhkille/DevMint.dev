@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 
@@ -29,7 +30,7 @@ export function YamlJsonConverter() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
 
   const handleDirectionChange = (value: string) => {
     setDirection(value as Direction);
@@ -58,9 +59,7 @@ export function YamlJsonConverter() {
   };
 
   const copyOutput = async () => {
-    await navigator.clipboard.writeText(output);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    await copy(output, "output");
   };
 
   return (

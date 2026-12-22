@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -38,19 +39,17 @@ export function UuidGenerator() {
   const [uppercase, setUppercase] = useState(false);
   const [hyphens, setHyphens] = useState(true);
   const [uuids, setUuids] = useState<string[]>([]);
-  const [copied, setCopied] = useState<string | null>(null);
+  const { copied, copy: copyToClipboard, reset } = useCopyToClipboard();
 
   const formattedUuids = uuids.map((uuid) => formatUuid(uuid, uppercase, hyphens));
 
   const generate = () => {
     setUuids(Array.from({ length: count }, createUuid));
-    setCopied(null);
+    reset();
   };
 
   const copy = async (value: string, id: string) => {
-    await navigator.clipboard.writeText(value);
-    setCopied(id);
-    setTimeout(() => setCopied(null), 2000);
+    await copyToClipboard(value, id);
   };
 
   return (

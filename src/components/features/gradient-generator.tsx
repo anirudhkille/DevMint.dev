@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -29,7 +30,7 @@ export function GradientGenerator() {
     { color: "#3b82f6", position: 0 },
     { color: "#8b5cf6", position: 100 },
   ]);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
 
   const generateGradientCSS = () => {
     const stops = colorStops
@@ -52,9 +53,7 @@ export function GradientGenerator() {
   const cssCode = `background: ${generateGradientCSS()};`;
 
   const copyCSS = async () => {
-    await navigator.clipboard.writeText(cssCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    await copy(cssCode, "css");
   };
 
   const addColorStop = () => {

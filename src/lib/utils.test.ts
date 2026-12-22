@@ -7,7 +7,7 @@ describe("cn", () => {
   });
 
   it("drops falsy values", () => {
-    expect(cn("px-2", false && "hidden", undefined, null)).toBe("px-2");
+    expect(cn("px-2", undefined, null, "")).toBe("px-2");
   });
 
   it("lets later Tailwind classes win", () => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,7 +23,6 @@ function splitIntoWords(text: string): string[] {
   const withSpaces = text
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2");
-  // Split by common separators
   return withSpaces
     .split(/[\s_-]+/)
     .filter((word) => word.length > 0)
@@ -74,13 +74,10 @@ const caseTypes: { type: CaseType; example: string }[] = [
 
 export function TextCaseConverter() {
   const [input, setInput] = useState("Hello World Example");
-  const [copiedType, setCopiedType] = useState<CaseType | null>(null);
+  const { copied: copiedType, copy } = useCopyToClipboard<CaseType>();
 
   const copyResult = async (caseType: CaseType) => {
-    const result = convertCase(input, caseType);
-    await navigator.clipboard.writeText(result);
-    setCopiedType(caseType);
-    setTimeout(() => setCopiedType(null), 2000);
+    await copy(convertCase(input, caseType), caseType);
   };
 
   return (

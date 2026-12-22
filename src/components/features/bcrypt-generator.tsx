@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -23,7 +24,7 @@ export function BcryptGenerator() {
   const [input, setInput] = useState("");
   const [rounds, setRounds] = useState(10);
   const [hash, setHash] = useState("");
-  const [generatedCopied, setGeneratedCopied] = useState(false);
+  const { copied: generatedCopied, copy } = useCopyToClipboard();
   const [generating, setGenerating] = useState(false);
 
   const [compareInput, setCompareInput] = useState("");
@@ -45,9 +46,7 @@ export function BcryptGenerator() {
   };
 
   const copyHash = async () => {
-    await navigator.clipboard.writeText(hash);
-    setGeneratedCopied(true);
-    setTimeout(() => setGeneratedCopied(false), 2000);
+    await copy(hash, "hash");
   };
 
   const handleCompare = async () => {

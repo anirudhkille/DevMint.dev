@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { AlertCircleIcon, CheckIcon, CopyIcon, KeyRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -92,7 +93,7 @@ function JsonSection({ title, value, id, copied, onCopy }: JsonSectionProps) {
 
 export function JwtDecoder() {
   const [token, setToken] = useState("");
-  const [copied, setCopied] = useState<string | null>(null);
+  const { copied, copy: copyToClipboard } = useCopyToClipboard();
   const [status, setStatus] = useState<TokenStatus | null>(null);
 
   const decoded = useMemo<DecodeResult>(() => {
@@ -156,9 +157,7 @@ export function JwtDecoder() {
   }, [decoded.token]);
 
   const copy = async (value: string, id: string) => {
-    await navigator.clipboard.writeText(value);
-    setCopied(id);
-    setTimeout(() => setCopied(null), 2000);
+    await copyToClipboard(value, id);
   };
 
   const decodedToken = decoded.token;

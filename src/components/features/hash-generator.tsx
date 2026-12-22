@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import SparkMD5 from "spark-md5";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -39,7 +40,7 @@ export function HashGenerator() {
   const [input, setInput] = useState("");
   const [algorithm, setAlgorithm] = useState<Algorithm>("SHA-256");
   const [hash, setHash] = useState("");
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -75,9 +76,7 @@ export function HashGenerator() {
   }, [input, algorithm]);
 
   const copyHash = async () => {
-    await navigator.clipboard.writeText(hash);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    await copy(hash, "hash");
   };
 
   const clearAll = () => {

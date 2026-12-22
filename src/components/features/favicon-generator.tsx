@@ -3,6 +3,7 @@
 import type React from "react";
 
 import { useState, useRef, useCallback } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { UploadIcon, DownloadIcon, CopyIcon, CheckIcon, ImageIcon } from "lucide-react";
@@ -27,7 +28,7 @@ const htmlCode = `<!-- Favicon -->\n${faviconLinks.join("\n")}`;
 export function FaviconGenerator() {
   const [originalImage, setOriginalImage] = useState<string | null>(null);
   const [favicons, setFavicons] = useState<GeneratedFavicon[]>([]);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -108,9 +109,7 @@ export function FaviconGenerator() {
   };
 
   const copyHtml = async () => {
-    await navigator.clipboard.writeText(htmlCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    await copy(htmlCode, "html");
   };
 
   return (

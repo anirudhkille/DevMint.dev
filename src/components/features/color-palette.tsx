@@ -3,6 +3,7 @@
 import type React from "react";
 
 import { useState, useRef, useCallback } from "react";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RefreshCwIcon, UploadIcon, CopyIcon, CheckIcon, DownloadIcon } from "lucide-react";
@@ -47,7 +48,7 @@ function hslToRgb(h: number, s: number, l: number) {
 
 export function ColorPaletteGenerator() {
   const [palette, setPalette] = useState<Color[]>(generateHarmoniousPalette);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const { copied: copiedIndex, copy } = useCopyToClipboard<number>();
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -123,9 +124,7 @@ export function ColorPaletteGenerator() {
   const copyColor = async (color: Color, index: number, format: "hex" | "rgb") => {
     const value =
       format === "hex" ? color.hex : `rgb(${color.rgb.r}, ${color.rgb.g}, ${color.rgb.b})`;
-    await navigator.clipboard.writeText(value);
-    setCopiedIndex(index);
-    setTimeout(() => setCopiedIndex(null), 2000);
+    await copy(value, index);
   };
 
   const exportPalette = () => {
