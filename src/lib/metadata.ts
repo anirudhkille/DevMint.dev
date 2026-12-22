@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { siteUrl } from "@/config/site";
+import { getTool, siteUrl } from "@/config/site";
 
 type GenerateMetaProps = {
   title: string;
@@ -68,4 +68,15 @@ export function generateMetadata({
       },
     },
   };
+}
+
+export function toolMetadata(href: string): Metadata {
+  const tool = getTool(href);
+
+  return generateMetadata({
+    title: `${tool.title} | DevMint`,
+    description: tool.description,
+    path: tool.href,
+    keywords: tool.keywords,
+  });
 }

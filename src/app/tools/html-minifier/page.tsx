@@ -1,21 +1,12 @@
 import { HtmlMinifier } from "@/components/features/html-minifier";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "HTML Minifier | DevMint",
-  description: "Minify and format HTML code instantly in your browser",
-  path: "/tools/html-minifier",
-  keywords: ["html minifier", "html formatter", "html compressor"],
-});
+export const metadata = toolMetadata("/tools/html-minifier");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="HTML Minifier"
-      description="Minify and format HTML code instantly in your browser"
-      breadcrumbs={{ title: "HTML Minifier" }}
-    >
+    <ToolPageLayout href="/tools/html-minifier">
       <HtmlMinifier />
     </ToolPageLayout>
   );

@@ -1,21 +1,12 @@
 import { GradientGenerator } from "@/components/features/gradient-generator";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "Gradient Generator | DevMint",
-  description: "Create beautiful gradients with live preview and copy CSS code",
-  path: "/tools/gradient-generator",
-  keywords: ["gradient generator", "linear gradient", "radial gradient", "conic gradient"],
-});
+export const metadata = toolMetadata("/tools/gradient-generator");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="Gradient Generator"
-      description="Create beautiful gradients with live preview and copy CSS code"
-      breadcrumbs={{ title: "Gradient Generator" }}
-    >
+    <ToolPageLayout href="/tools/gradient-generator">
       <GradientGenerator />
     </ToolPageLayout>
   );

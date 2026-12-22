@@ -1,21 +1,12 @@
 import { FaviconGenerator } from "@/components/features/favicon-generator";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "Favicon Generator | DevMint",
-  description: "Upload a PNG image and generate all favicon sizes with HTML link tags",
-  path: "/tools/favicon-generator",
-  keywords: ["favicon generator"],
-});
+export const metadata = toolMetadata("/tools/favicon-generator");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="Favicon Generator"
-      description="Upload a PNG image and generate all favicon sizes with HTML link tags"
-      breadcrumbs={{ title: "Favicon Generator" }}
-    >
+    <ToolPageLayout href="/tools/favicon-generator">
       <FaviconGenerator />
     </ToolPageLayout>
   );

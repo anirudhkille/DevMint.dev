@@ -1,21 +1,12 @@
 import { TextCaseConverter } from "@/components/features/text-case-converter";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "Text Case Converter | DevMint",
-  description: "Convert text between different case formats instantly",
-  path: "/tools/text-case",
-  keywords: ["text case converter"],
-});
+export const metadata = toolMetadata("/tools/text-case");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="Text Case Converter"
-      description="Convert text between different case formats instantly"
-      breadcrumbs={{ title: "Text Case Converter" }}
-    >
+    <ToolPageLayout href="/tools/text-case">
       <TextCaseConverter />
     </ToolPageLayout>
   );

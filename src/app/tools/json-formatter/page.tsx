@@ -1,21 +1,12 @@
 import { JsonFormatter } from "@/components/features/json-formatter";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "JSON Formatter | DevMint",
-  description: "Format, validate, and minify your JSON data instantly",
-  path: "/tools/json-formatter",
-  keywords: ["json formatter", "minify json", "validate json"],
-});
+export const metadata = toolMetadata("/tools/json-formatter");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="JSON Formatter"
-      description="Format, validate, and minify your JSON data instantly"
-      breadcrumbs={{ title: "JSON Formatter" }}
-    >
+    <ToolPageLayout href="/tools/json-formatter">
       <JsonFormatter />
     </ToolPageLayout>
   );

@@ -1,21 +1,12 @@
 import { MetaTagGenerator } from "@/components/features/meta-tag-generator";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "Meta Tag Generator | DevMint",
-  description: "Generate SEO-friendly meta tags and Open Graph tags for your website.",
-  path: "/tools/meta-generator",
-  keywords: ["meta tags", "seo", "open graph"],
-});
+export const metadata = toolMetadata("/tools/meta-generator");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="Meta Tag Generator"
-      description="Generate SEO-friendly meta tags and Open Graph tags for your website."
-      breadcrumbs={{ title: "Meta Tag Generator" }}
-    >
+    <ToolPageLayout href="/tools/meta-generator">
       <MetaTagGenerator />
     </ToolPageLayout>
   );

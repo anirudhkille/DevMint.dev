@@ -1,21 +1,12 @@
 import { RobotsTxtGenerator } from "@/components/features/robots-txt-generator";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "Robots.txt Generator | DevMint",
-  description: "Generate robots.txt files for your website with a visual rule builder",
-  path: "/tools/robots-txt",
-  keywords: ["robots.txt generator", "seo robots", "robotstxt"],
-});
+export const metadata = toolMetadata("/tools/robots-txt");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="Robots.txt Generator"
-      description="Generate robots.txt files for your website with a visual rule builder"
-      breadcrumbs={{ title: "Robots.txt Generator" }}
-    >
+    <ToolPageLayout href="/tools/robots-txt">
       <RobotsTxtGenerator />
     </ToolPageLayout>
   );

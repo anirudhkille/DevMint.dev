@@ -1,21 +1,12 @@
 import { ImageCompressor } from "@/components/features/image-compressor";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "Image Compressor | DevMint",
-  description: "Compress PNG, JPG, and WebP images instantly with adjustable quality.",
-  path: "/tools/compressor",
-  keywords: ["image compressor", "compress jpg", "compress png"],
-});
+export const metadata = toolMetadata("/tools/compressor");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="Image Compressor"
-      description="Compress PNG, JPG, and WebP images instantly with adjustable quality."
-      breadcrumbs={{ title: "Image Compressor" }}
-    >
+    <ToolPageLayout href="/tools/compressor">
       <ImageCompressor />
     </ToolPageLayout>
   );

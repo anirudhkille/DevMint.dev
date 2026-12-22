@@ -1,21 +1,12 @@
 import { HttpStatusCodes } from "@/components/features/http-status-codes";
 import ToolPageLayout from "@/layout/tool-layout";
-import { generateMetadata } from "@/lib/metadata";
+import { toolMetadata } from "@/lib/metadata";
 
-export const metadata = generateMetadata({
-  title: "HTTP Status Codes Reference | DevMint",
-  description: "Searchable reference table of all HTTP status codes with descriptions",
-  path: "/tools/http-status-codes",
-  keywords: ["http status codes", "status code reference", "http reference"],
-});
+export const metadata = toolMetadata("/tools/http-status-codes");
 
 export default function Page() {
   return (
-    <ToolPageLayout
-      title="HTTP Status Codes Reference"
-      description="Searchable reference table of all HTTP status codes with descriptions"
-      breadcrumbs={{ title: "HTTP Status Codes" }}
-    >
+    <ToolPageLayout href="/tools/http-status-codes">
       <HttpStatusCodes />
     </ToolPageLayout>
   );
