@@ -9,9 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { DownloadIcon, QrCodeIcon } from "lucide-react";
 import Image from "next/image";
 import QRCode from "qrcode";
+import { siteUrl } from "@/config/site";
 
 export function QrCodeGenerator() {
-  const [text, setText] = useState("https://devmint.dev");
+  const [text, setText] = useState(siteUrl);
   const [size, setSize] = useState(256);
   const [margin, setMargin] = useState(4);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
