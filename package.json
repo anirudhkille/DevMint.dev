@@ -2,6 +2,7 @@
   "name": "devmint",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "author": {
     "name": "Anirudh Kille",
     "url": "https://anirudhkille.com"
