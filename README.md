@@ -1,95 +1,131 @@
-# 🚀 DevMint.dev — Modern Developer Tools (Open Source)
+# DevMint.dev
 
-DevMint.dev is a fast, minimal, and beautifully designed collection of free developer tools.  
-No ads. No tracking. No bloat. Just tools that work.
+A fast, minimal collection of free developer tools that run entirely in your browser. No ads, no tracking, no accounts.
 
-Built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
+**Live site:** [dev-mint-dev.vercel.app](https://dev-mint-dev.vercel.app)
 
----
+## Features
 
-## ✨ Features
+- 18 browser-based tools: image, text, JSON, colors, hashing, QR codes and more
+- Everything runs client-side - your data never leaves your browser
+- Fast, responsive UI with full dark mode support
+- SEO-optimized pages (metadata, sitemap, robots.txt, JSON-LD structured data)
+- Installable as a PWA with an app icon and theme color
 
-- ⚡ Lightning-fast UI
-- 🎨 Clean, modern, minimal design
-- 🌗 Full dark mode support
-- 📱 Fully responsive
-- 📦 Modular tool architecture
-- 🔍 SEO-optimized pages
-- 🚀 Deployed on Vercel
-- 🔒 Privacy-friendly (no analytics unless self-added)
+## Tools
 
----
+| Tool                                                                               | Description                                                                   |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Image Compressor](https://dev-mint-dev.vercel.app/tools/compressor)               | Compress PNG, JPG, and WebP images with adjustable quality settings.          |
+| [Meta Tag Generator](https://dev-mint-dev.vercel.app/tools/meta-generator)         | Generate SEO-friendly meta tags and Open Graph tags.                          |
+| [JSON Formatter](https://dev-mint-dev.vercel.app/tools/json-formatter)             | Format, validate, and minify JSON data instantly.                             |
+| [CSS Gradient Generator](https://dev-mint-dev.vercel.app/tools/gradient-generator) | Create linear, radial, and conic gradients with live preview.                 |
+| [Favicon Generator](https://dev-mint-dev.vercel.app/tools/favicon-generator)       | Generate every favicon size from one image.                                   |
+| [Color Palette Generator](https://dev-mint-dev.vercel.app/tools/color-palette)     | Generate random palettes or extract colors from images.                       |
+| [QR Code Generator](https://dev-mint-dev.vercel.app/tools/qr-code)                 | Generate QR codes for URLs, text, or any data.                                |
+| [Text Case Converter](https://dev-mint-dev.vercel.app/tools/text-case)             | Convert text between camelCase, PascalCase, snake_case, kebab-case, and more. |
+| [Base64 Encoder / Decoder](https://dev-mint-dev.vercel.app/tools/base64)           | Encode text to Base64 or decode Base64 strings.                               |
+| [Bcrypt Generator](https://dev-mint-dev.vercel.app/tools/bcrypt-generator)         | Generate and verify bcrypt password hashes.                                   |
+| [Robots.txt Generator](https://dev-mint-dev.vercel.app/tools/robots-txt)           | Build robots.txt files with a visual rule builder.                            |
+| [HTTP Status Codes](https://dev-mint-dev.vercel.app/tools/http-status-codes)       | Searchable reference table of all HTTP status codes.                          |
+| [HTML Minifier](https://dev-mint-dev.vercel.app/tools/html-minifier)               | Minify and format HTML code.                                                  |
+| [UUID Generator](https://dev-mint-dev.vercel.app/tools/uuid-generator)             | Generate UUID v4 identifiers in bulk.                                         |
+| [Hash Generator](https://dev-mint-dev.vercel.app/tools/hash-generator)             | Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes.                    |
+| [JWT Decoder](https://dev-mint-dev.vercel.app/tools/jwt-decoder)                   | Decode JWT headers, payloads, and claims locally.                             |
+| [YAML to JSON Converter](https://dev-mint-dev.vercel.app/tools/yaml-json)          | Convert YAML to JSON or JSON to YAML.                                         |
+| [Color Converter](https://dev-mint-dev.vercel.app/tools/color-converter)           | Convert colors between HEX, RGB, and HSL and check WCAG contrast.             |
 
-## 🧰 Available Tools
+The canonical list of tools lives in [`src/config/site.ts`](src/config/site.ts).
 
-### **🖼 Image Compressor**
+## Tech stack
 
-Compress PNG, JPG, and WebP images with adjustable quality.
+- [Next.js](https://nextjs.org) 16 (App Router) with the React Compiler
+- [React](https://react.dev) 19
+- [TypeScript](https://www.typescriptlang.org) 7
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [Radix UI](https://www.radix-ui.com) primitives
+- [Vitest](https://vitest.dev) for unit tests
+- [oxlint](https://oxc.rs) and [Prettier](https://prettier.io) for linting and formatting
 
-### **🏷 Meta Tag Generator**
+## Getting started
 
-Generate SEO-friendly meta tags & Open Graph preview.
+Requirements: Node.js 22+ and npm.
 
-### **🧱 JSON Formatter**
+```bash
+# install dependencies
+npm install
 
-Format, minify, and validate JSON instantly.
+# start the dev server on http://localhost:3000
+npm run dev
+```
 
-### **🎨 Gradient Generator**
+No environment variables are required.
 
-Create smooth CSS gradients with live preview.
+## Scripts
 
-### **🖼 Favicon Generator**
+| Command          | Description                     |
+| ---------------- | ------------------------------- |
+| `npm run dev`    | Start the development server.   |
+| `npm run build`  | Create a production build.      |
+| `npm start`      | Serve the production build.     |
+| `npm run lint`   | Lint with oxlint.               |
+| `npm run format` | Format all files with Prettier. |
+| `npm test`       | Run the unit tests with Vitest. |
 
-Generate all favicon sizes from a single image.
+## Project structure
 
-### **🎨 Color Palette Generator**
+```
+src/
+  app/          # Next.js App Router pages, layout, metadata routes (sitemap, robots, manifest)
+  components/   # shared UI and per-tool feature components
+  config/       # site configuration and the tool registry
+  layout/       # page layout used by tool pages
+  lib/          # metadata helpers, utilities, and shared hooks
+```
 
-Extract and generate color palettes easily.
+## Adding a new tool
 
-### **🔳 QR Code Generator**
+1. Add an entry (title, description, icon, href, keywords) to `tools` in `src/config/site.ts`.
+2. Create the feature component under `src/components/features/`.
+3. Add a page at `src/app/tools/<route>/page.tsx`:
 
-Generate QR codes for URLs or text. Client-side with no external API.
+```tsx
+import type { Metadata } from "next";
+import { MyTool } from "@/components/features/my-tool";
+import { ToolPageLayout } from "@/layout/tool-layout";
+import { toolMetadata } from "@/lib/metadata";
 
-### **🔠 Text Case Converter**
+export const metadata: Metadata = toolMetadata("/tools/my-tool");
 
-Convert text between multiple case formats.
+export default function Page() {
+  return (
+    <ToolPageLayout href="/tools/my-tool">
+      <MyTool />
+    </ToolPageLayout>
+  );
+}
+```
 
-### **🔡 Base64 Encoder / Decoder**
+The tool layout derives the page heading, description, breadcrumbs and JSON-LD from the registry entry.
 
-Encode text to Base64 or decode Base64 strings instantly.
+## Testing and CI
 
-### **🔐 Bcrypt Generator**
+Unit tests cover the tool registry, metadata helpers and shared utilities:
 
-Generate bcrypt password hashes and verify bcrypt hashes in your browser.
+```bash
+npm test
+```
 
-### **🤖 Robots.txt Generator**
+Every push to `main` and every pull request runs lint, type checking, tests and a production build via GitHub Actions (`.github/workflows/ci.yml`).
 
-Build valid robots.txt rules with user-agent groups, allow/disallow paths, crawl delays, and sitemaps.
+## Deployment
 
-### **📋 HTTP Status Codes Reference**
+The site is deployed on [Vercel](https://vercel.com). Import the repository, keep the default Next.js settings, and deploy - no environment variables are needed. The public URL is configured in one place: `siteUrl` in [`src/config/site.ts`](src/config/site.ts).
 
-Search and filter HTTP status codes by category with clear explanations.
+## Contributing
 
-### **🧹 HTML Minifier**
+Issues and pull requests are welcome. Please run `npm run lint`, `npx tsc --noEmit`, and `npm test` before opening a PR.
 
-Minify HTML for production or format it back into readable markup.
+## License
 
-### **🆔 UUID Generator**
-
-Generate random UUID v4 identifiers in bulk with uppercase and hyphen-free options.
-
-### **🔐 Hash Generator**
-
-Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes from any text in your browser.
-
-### **🔑 JWT Decoder**
-
-Decode JSON Web Token headers, payloads, and claims in your browser. Inspect expiration without sending tokens anywhere.
-
-### **🔄 YAML to JSON Converter**
-
-Convert YAML to JSON or JSON to YAML instantly in your browser with clear error messages.
-
-### **🎨 Color Converter**
-
-Convert colors between HEX, RGB, and HSL and check WCAG contrast ratios in your browser.
+[MIT](LICENSE)
