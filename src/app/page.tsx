@@ -5,7 +5,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { ArrowRightIcon, Sparkles } from "lucide-react";
 import { GitHubIcon } from "@/components/github-icon";
 import { cn } from "@/lib/utils";
-import { tools } from "@/config/site";
+import { siteUrl, tools } from "@/config/site";
 
 export const metadata: Metadata = {
   verification: {
@@ -13,9 +13,23 @@ export const metadata: Metadata = {
   },
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "DevMint",
+  url: siteUrl,
+  description: "Free, fast developer tools that run entirely in your browser.",
+};
+
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="bg-background relative flex h-140 w-full items-center justify-center px-5">
         <div
           className={cn(

@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { getTool } from "@/config/site";
+import { getTool, siteUrl } from "@/config/site";
 import { ReactNode } from "react";
 
 type BreadcrumbItem = {
@@ -26,6 +26,19 @@ export default function ToolPageLayout({
   const pageTitle = tool?.title ?? title ?? "";
   const pageDescription = tool?.description ?? description ?? "";
 
+  const jsonLd = tool
+    ? {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: tool.title,
+        description: tool.description,
+        url: `${siteUrl}${tool.href}`,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Any",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      }
+    : null;
+
   const items: BreadcrumbItem[] = [
     { title: "Home", href: "/" },
     { title: "Tools", href: "/tools" },
@@ -35,6 +48,12 @@ export default function ToolPageLayout({
 
   return (
     <div className="bg-background min-h-screen space-y-10 p-6 md:p-8">
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
       <Breadcrumbs items={items} />
 
       <div className="max-w-5xl">
