@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { generateMetadata } from "@/lib/metadata";
+import { buildMetadata } from "@/lib/metadata";
 import ToolPageLayout from "@/layout/tool-layout";
 import { tools } from "@/config/site";
 
-export const metadata = generateMetadata({
+export const metadata = buildMetadata({
   title: "All Tools | DevMint",
   description: "Choose a tool to get started",
   path: "/tools",

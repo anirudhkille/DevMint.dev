@@ -9,7 +9,7 @@ type GenerateMetaProps = {
   image?: string;
 };
 
-export function generateMetadata({
+export function buildMetadata({
   title,
   description,
   path = "",
@@ -73,7 +73,7 @@ export function generateMetadata({
 export function toolMetadata(href: string): Metadata {
   const tool = getTool(href);
 
-  return generateMetadata({
+  return buildMetadata({
     title: `${tool.title} | DevMint`,
     description: tool.description,
     path: tool.href,
