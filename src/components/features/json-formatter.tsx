@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
+import { useToolInput } from "@/lib/use-tool-input";
+import { useToolShortcuts } from "@/lib/use-tool-shortcuts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { DownloadButton } from "@/components/download-button";
+import { ShareButton } from "@/components/share-button";
+import { FileDropZone, ToolFileInput } from "@/components/tool-file-input";
 import { CheckIcon, CopyIcon, WandIcon, MinimizeIcon, AlertCircleIcon } from "lucide-react";
 
 export function JsonFormatter() {
-  const [input, setInput] = useState("");
+  const { value: input, setValue: setInput, clear } = useToolInput("json-formatter");
   const [output, setOutput] = useState("");
   const [error, setError] = useState<string | null>(null);
   const { copied, copy } = useCopyToClipboard();
@@ -51,24 +56,34 @@ export function JsonFormatter() {
   };
 
   const clearAll = () => {
-    setInput("");
+    clear();
     setOutput("");
     setError(null);
   };
 
+  useToolShortcuts({
+    onRun: formatJson,
+    onCopy: () => {
+      if (output && !error) void copyOutput();
+    },
+  });
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Input JSON</CardTitle>
+          <ShareButton value={input} />
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
-            placeholder="Paste your JSON here..."
-            className="min-h-[400px] font-mono text-sm"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
+          <FileDropZone onFile={(text) => setInput(text)}>
+            <Textarea
+              placeholder="Paste your JSON here..."
+              className="min-h-[400px] font-mono text-sm"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+          </FileDropZone>
           <div className="flex flex-wrap gap-2">
             <Button onClick={formatJson} className="gap-2">
               <WandIcon className="h-4 w-4" />
@@ -82,6 +97,7 @@ export function JsonFormatter() {
               <CheckIcon className="h-4 w-4" />
               Validate
             </Button>
+            <ToolFileInput accept=".json,application/json" onFile={(text) => setInput(text)} />
             <Button onClick={clearAll} variant="outline">
               Clear
             </Button>
@@ -93,19 +109,22 @@ export function JsonFormatter() {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Output</CardTitle>
           {output && !error && (
-            <Button onClick={copyOutput} variant="ghost" size="sm" className="gap-2">
-              {copied ? (
-                <>
-                  <CheckIcon className="h-4 w-4" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <CopyIcon className="h-4 w-4" />
-                  Copy
-                </>
-              )}
-            </Button>
+            <div className="flex items-center gap-1">
+              <DownloadButton value={output} filename="output.json" mime="application/json" />
+              <Button onClick={copyOutput} variant="ghost" size="sm" className="gap-2">
+                {copied ? (
+                  <>
+                    <CheckIcon className="h-4 w-4" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <CopyIcon className="h-4 w-4" />
+                    Copy
+                  </>
+                )}
+              </Button>
+            </div>
           )}
         </CardHeader>
         <CardContent>
