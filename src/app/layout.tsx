@@ -3,9 +3,10 @@ import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Footer } from "@/layout/footer";
 import { Header } from "@/layout/header";
+import { siteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dev-mint-dev.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: "DevMint — Free Developer Tools",
   description:
     "A free collection of fast, privacy-friendly developer tools. Compress images, format JSON, generate QR codes and favicons, and more — all in your browser.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   creator: "DevMint.dev",
   openGraph: {
     type: "website",
-    url: "https://dev-mint-dev.vercel.app",
+    url: siteUrl,
     title: "DevMint — Free Developer Tools",
     description:
       "A free collection of fast, privacy-friendly developer tools that run entirely in your browser.",

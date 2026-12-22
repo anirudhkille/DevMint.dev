@@ -21,6 +21,8 @@ import {
   Contrast,
 } from "lucide-react";
 
+export const siteUrl = "https://dev-mint-dev.vercel.app";
+
 export const navigation = [
   { title: "Home", href: "/", icon: Home },
   { title: "All Tools", href: "/tools", icon: WrenchIcon },

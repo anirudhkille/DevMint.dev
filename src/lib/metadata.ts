@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { siteUrl } from "@/config/site";
 
 type GenerateMetaProps = {
   title: string;
@@ -15,7 +16,7 @@ export function generateMetadata({
   keywords = [],
   image = "/og-image.png",
 }: GenerateMetaProps): Metadata {
-  const baseUrl = "https://dev-mint-dev.vercel.app";
+  const baseUrl = siteUrl;
   const fullUrl = `${baseUrl}${path}`;
 
   return {
@@ -28,7 +29,7 @@ export function generateMetadata({
       canonical: fullUrl,
     },
 
-    authors: [{ name: "DevMint.dev", url: "https://dev-mint-dev.vercel.app" }],
+    authors: [{ name: "DevMint.dev", url: siteUrl }],
     creator: "DevMint.dev",
 
     openGraph: {
