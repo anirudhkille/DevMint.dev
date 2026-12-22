@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { TrackToolVisit } from "@/components/track-tool-visit";
 import { getTool, siteUrl, tools } from "@/config/site";
 import { ReactNode } from "react";
 
@@ -59,6 +60,8 @@ export default function ToolPageLayout({
         />
       )}
       <Breadcrumbs items={items} />
+
+      {tool && <TrackToolVisit href={tool.href} />}
 
       <div className="max-w-5xl">
         <div className="mb-8">
