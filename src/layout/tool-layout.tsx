@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { getTool, siteUrl } from "@/config/site";
+import { getTool, siteUrl, tools } from "@/config/site";
 import { ReactNode } from "react";
 
 type BreadcrumbItem = {
@@ -25,6 +26,9 @@ export default function ToolPageLayout({
   const tool = href ? getTool(href) : undefined;
   const pageTitle = tool?.title ?? title ?? "";
   const pageDescription = tool?.description ?? description ?? "";
+  const related = tool
+    ? tools.filter((item) => item.category === tool.category && item.href !== tool.href)
+    : [];
 
   const jsonLd = tool
     ? {
@@ -63,6 +67,26 @@ export default function ToolPageLayout({
         </div>
 
         {children}
+
+        {related.length > 0 && (
+          <section className="mt-12 border-t pt-8">
+            <h2 className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+              Related tools
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {related.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="bg-muted/50 hover:bg-accent hover:text-accent-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors"
+                >
+                  <item.icon className="h-4 w-4" />
+                  {item.title}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
