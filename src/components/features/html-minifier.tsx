@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
+import { useToolInput } from "@/lib/use-tool-input";
+import { useToolShortcuts } from "@/lib/use-tool-shortcuts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { DownloadButton } from "@/components/download-button";
+import { ShareButton } from "@/components/share-button";
+import { FileDropZone, ToolFileInput } from "@/components/tool-file-input";
 import { CheckIcon, CopyIcon, MinimizeIcon, WandIcon } from "lucide-react";
 
 const VOID_TAGS = new Set([
@@ -26,14 +31,11 @@ const VOID_TAGS = new Set([
 
 function preserveBlocks(html: string) {
   const blocks: string[] = [];
-  const result = html.replace(
-    /<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi,
-    (match) => {
-      const token = `__DEVMINT_BLOCK_${blocks.length}__`;
-      blocks.push(match);
-      return token;
-    }
-  );
+  const result = html.replace(/<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi, (match) => {
+    const token = `__DEVMINT_BLOCK_${blocks.length}__`;
+    blocks.push(match);
+    return token;
+  });
   return { result, blocks };
 }
 
@@ -85,9 +87,7 @@ function formatHTML(html: string): string {
     formatted.push("  ".repeat(indent) + stripped);
 
     if (!isClosing && !isSelfClosing && !isVoid) {
-      const isInlineClosed = tagName
-        ? new RegExp(`</${tagName}\\s*>$`, "i").test(stripped)
-        : false;
+      const isInlineClosed = tagName ? new RegExp(`</${tagName}\\s*>$`, "i").test(stripped) : false;
       if (!isInlineClosed) {
         indent++;
       }
@@ -98,7 +98,7 @@ function formatHTML(html: string): string {
 }
 
 export function HtmlMinifier() {
-  const [input, setInput] = useState("");
+  const { value: input, setValue: setInput, clear } = useToolInput("html-minifier");
   const [output, setOutput] = useState("");
   const { copied, copy } = useCopyToClipboard();
 
@@ -115,23 +115,33 @@ export function HtmlMinifier() {
   };
 
   const clearAll = () => {
-    setInput("");
+    clear();
     setOutput("");
   };
+
+  useToolShortcuts({
+    onRun: handleMinify,
+    onCopy: () => {
+      if (output) void copyOutput();
+    },
+  });
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Input HTML</CardTitle>
+          <ShareButton value={input} />
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
-            placeholder="Paste your HTML here..."
-            className="min-h-[400px] font-mono text-sm"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
+          <FileDropZone onFile={(text) => setInput(text)}>
+            <Textarea
+              placeholder="Paste your HTML here..."
+              className="min-h-[400px] font-mono text-sm"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+          </FileDropZone>
           <div className="flex flex-wrap gap-2">
             <Button onClick={handleMinify} className="gap-2">
               <MinimizeIcon className="h-4 w-4" />
@@ -141,6 +151,7 @@ export function HtmlMinifier() {
               <WandIcon className="h-4 w-4" />
               Format
             </Button>
+            <ToolFileInput accept=".html,.htm,text/html" onFile={(text) => setInput(text)} />
             <Button onClick={clearAll} variant="outline">
               Clear
             </Button>
@@ -155,19 +166,22 @@ export function HtmlMinifier() {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Output</CardTitle>
           {output && (
-            <Button onClick={copyOutput} variant="ghost" size="sm" className="gap-2">
-              {copied ? (
-                <>
-                  <CheckIcon className="h-4 w-4" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <CopyIcon className="h-4 w-4" />
-                  Copy
-                </>
-              )}
-            </Button>
+            <div className="flex items-center gap-1">
+              <DownloadButton value={output} filename="output.html" mime="text/html" />
+              <Button onClick={copyOutput} variant="ghost" size="sm" className="gap-2">
+                {copied ? (
+                  <>
+                    <CheckIcon className="h-4 w-4" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <CopyIcon className="h-4 w-4" />
+                    Copy
+                  </>
+                )}
+              </Button>
+            </div>
           )}
         </CardHeader>
         <CardContent>

@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
+import { useToolInput } from "@/lib/use-tool-input";
+import { useToolShortcuts } from "@/lib/use-tool-shortcuts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { DownloadButton } from "@/components/download-button";
+import { ShareButton } from "@/components/share-button";
+import { FileDropZone, ToolFileInput } from "@/components/tool-file-input";
 import { CopyIcon, CheckIcon } from "lucide-react";
 
 type CaseType =
@@ -73,37 +77,59 @@ const caseTypes: { type: CaseType; example: string }[] = [
 ];
 
 export function TextCaseConverter() {
-  const [input, setInput] = useState("Hello World Example");
-  const { copied: copiedType, copy } = useCopyToClipboard<CaseType>();
+  const { value: input, setValue: setInput } = useToolInput("text-case");
+  const { copied: copiedType, copy } = useCopyToClipboard<string>();
+
+  const conversions = caseTypes.map(({ type }) => ({
+    type,
+    result: convertCase(input, type),
+  }));
+
+  const output = conversions
+    .filter(({ result }) => result)
+    .map(({ type, result }) => `${type}: ${result}`)
+    .join("\n");
 
   const copyResult = async (caseType: CaseType) => {
     await copy(convertCase(input, caseType), caseType);
   };
 
+  useToolShortcuts({
+    onCopy: () => {
+      if (output) void copy(output, "output");
+    },
+  });
+
   return (
     <div className="space-y-6">
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Input Text</CardTitle>
+          <ShareButton value={input} />
         </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="Enter your text here..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            className="min-h-[120px] text-lg"
-          />
+        <CardContent className="space-y-4">
+          <FileDropZone onFile={(text) => setInput(text)}>
+            <Textarea
+              placeholder="Enter your text here..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              className="min-h-[120px] text-lg"
+            />
+          </FileDropZone>
+          <div className="flex flex-wrap gap-2">
+            <ToolFileInput accept=".txt,.md,.csv,text/plain" onFile={(text) => setInput(text)} />
+          </div>
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Conversions</CardTitle>
+          {output && <DownloadButton value={output} filename="output.txt" mime="text/plain" />}
         </CardHeader>
         <CardContent>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {caseTypes.map(({ type }) => {
-              const result = convertCase(input, type);
+            {conversions.map(({ type, result }) => {
               const isCopied = copiedType === type;
 
               return (
