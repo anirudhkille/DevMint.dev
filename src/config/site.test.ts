@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getTool, siteUrl, tools } from "./site";
+import { getTool, siteUrl, toolCategories, tools } from "./site";
 
 describe("tools config", () => {
   it("has unique hrefs", () => {
@@ -16,6 +16,12 @@ describe("tools config", () => {
   it("gives every tool keywords for SEO", () => {
     for (const tool of tools) {
       expect(tool.keywords.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("assigns every tool a known category", () => {
+    for (const tool of tools) {
+      expect(toolCategories).toContain(tool.category);
     }
   });
 
