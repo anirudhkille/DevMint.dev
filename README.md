@@ -6,7 +6,7 @@ A fast, minimal collection of free developer tools that run entirely in your bro
 
 ## Features
 
-- 18 browser-based tools: image, text, JSON, colors, hashing, QR codes and more
+- 30 browser-based tools: image, text, JSON, colors, hashing, QR codes and more
 - Everything runs client-side - your data never leaves your browser
 - Fast, responsive UI with full dark mode support
 - SEO-optimized pages (metadata, sitemap, robots.txt, JSON-LD structured data)
@@ -14,26 +14,38 @@ A fast, minimal collection of free developer tools that run entirely in your bro
 
 ## Tools
 
-| Tool                                                                               | Description                                                                   |
-| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| [Image Compressor](https://dev-mint-dev.vercel.app/tools/compressor)               | Compress PNG, JPG, and WebP images with adjustable quality settings.          |
-| [Meta Tag Generator](https://dev-mint-dev.vercel.app/tools/meta-generator)         | Generate SEO-friendly meta tags and Open Graph tags.                          |
-| [JSON Formatter](https://dev-mint-dev.vercel.app/tools/json-formatter)             | Format, validate, and minify JSON data instantly.                             |
-| [CSS Gradient Generator](https://dev-mint-dev.vercel.app/tools/gradient-generator) | Create linear, radial, and conic gradients with live preview.                 |
-| [Favicon Generator](https://dev-mint-dev.vercel.app/tools/favicon-generator)       | Generate every favicon size from one image.                                   |
-| [Color Palette Generator](https://dev-mint-dev.vercel.app/tools/color-palette)     | Generate random palettes or extract colors from images.                       |
-| [QR Code Generator](https://dev-mint-dev.vercel.app/tools/qr-code)                 | Generate QR codes for URLs, text, or any data.                                |
-| [Text Case Converter](https://dev-mint-dev.vercel.app/tools/text-case)             | Convert text between camelCase, PascalCase, snake_case, kebab-case, and more. |
-| [Base64 Encoder / Decoder](https://dev-mint-dev.vercel.app/tools/base64)           | Encode text to Base64 or decode Base64 strings.                               |
-| [Bcrypt Generator](https://dev-mint-dev.vercel.app/tools/bcrypt-generator)         | Generate and verify bcrypt password hashes.                                   |
-| [Robots.txt Generator](https://dev-mint-dev.vercel.app/tools/robots-txt)           | Build robots.txt files with a visual rule builder.                            |
-| [HTTP Status Codes](https://dev-mint-dev.vercel.app/tools/http-status-codes)       | Searchable reference table of all HTTP status codes.                          |
-| [HTML Minifier](https://dev-mint-dev.vercel.app/tools/html-minifier)               | Minify and format HTML code.                                                  |
-| [UUID Generator](https://dev-mint-dev.vercel.app/tools/uuid-generator)             | Generate UUID v4 identifiers in bulk.                                         |
-| [Hash Generator](https://dev-mint-dev.vercel.app/tools/hash-generator)             | Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes.                    |
-| [JWT Decoder](https://dev-mint-dev.vercel.app/tools/jwt-decoder)                   | Decode JWT headers, payloads, and claims locally.                             |
-| [YAML to JSON Converter](https://dev-mint-dev.vercel.app/tools/yaml-json)          | Convert YAML to JSON or JSON to YAML.                                         |
-| [Color Converter](https://dev-mint-dev.vercel.app/tools/color-converter)           | Convert colors between HEX, RGB, and HSL and check WCAG contrast.             |
+| Tool                                                                                  | Description                                                                   |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Image Compressor](https://dev-mint-dev.vercel.app/tools/compressor)                  | Compress PNG, JPG, and WebP images with adjustable quality settings.          |
+| [Meta Tag Generator](https://dev-mint-dev.vercel.app/tools/meta-generator)            | Generate SEO-friendly meta tags and Open Graph tags.                          |
+| [JSON Formatter](https://dev-mint-dev.vercel.app/tools/json-formatter)                | Format, validate, and minify JSON data instantly.                             |
+| [CSS Gradient Generator](https://dev-mint-dev.vercel.app/tools/gradient-generator)    | Create linear, radial, and conic gradients with live preview.                 |
+| [Favicon Generator](https://dev-mint-dev.vercel.app/tools/favicon-generator)          | Generate every favicon size from one image.                                   |
+| [Color Palette Generator](https://dev-mint-dev.vercel.app/tools/color-palette)        | Generate random palettes or extract colors from images.                       |
+| [QR Code Generator](https://dev-mint-dev.vercel.app/tools/qr-code)                    | Generate QR codes for URLs, text, or any data.                                |
+| [Text Case Converter](https://dev-mint-dev.vercel.app/tools/text-case)                | Convert text between camelCase, PascalCase, snake_case, kebab-case, and more. |
+| [Base64 Encoder / Decoder](https://dev-mint-dev.vercel.app/tools/base64)              | Encode text to Base64 or decode Base64 strings.                               |
+| [Bcrypt Generator](https://dev-mint-dev.vercel.app/tools/bcrypt-generator)            | Generate and verify bcrypt password hashes.                                   |
+| [Robots.txt Generator](https://dev-mint-dev.vercel.app/tools/robots-txt)              | Build robots.txt files with a visual rule builder.                            |
+| [HTTP Status Codes](https://dev-mint-dev.vercel.app/tools/http-status-codes)          | Searchable reference table of all HTTP status codes.                          |
+| [HTML Minifier](https://dev-mint-dev.vercel.app/tools/html-minifier)                  | Minify and format HTML code.                                                  |
+| [UUID Generator](https://dev-mint-dev.vercel.app/tools/uuid-generator)                | Generate UUID v4 identifiers in bulk.                                         |
+| [Hash Generator](https://dev-mint-dev.vercel.app/tools/hash-generator)                | Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes.                    |
+| [JWT Decoder](https://dev-mint-dev.vercel.app/tools/jwt-decoder)                      | Decode JWT headers, payloads, and claims locally.                             |
+| [YAML to JSON Converter](https://dev-mint-dev.vercel.app/tools/yaml-json)             | Convert YAML to JSON or JSON to YAML.                                         |
+| [Color Converter](https://dev-mint-dev.vercel.app/tools/color-converter)              | Convert colors between HEX, RGB, and HSL and check WCAG contrast.             |
+| [JSON to CSV Converter](https://dev-mint-dev.vercel.app/tools/json-csv)               | Convert JSON arrays to CSV and CSV back to JSON.                              |
+| [Regex Tester](https://dev-mint-dev.vercel.app/tools/regex-tester)                    | Test regular expressions with live match highlighting and groups.             |
+| [Cron Expression Parser](https://dev-mint-dev.vercel.app/tools/cron-parser)           | Explain cron expressions and preview the next run times.                      |
+| [SQL Formatter](https://dev-mint-dev.vercel.app/tools/sql-formatter)                  | Format and beautify SQL queries.                                              |
+| [Markdown Preview](https://dev-mint-dev.vercel.app/tools/markdown-preview)            | Write Markdown and see the rendered preview live.                             |
+| [Diff Checker](https://dev-mint-dev.vercel.app/tools/diff-checker)                    | Compare two texts and highlight added, removed and changed lines.             |
+| [Unix Timestamp Converter](https://dev-mint-dev.vercel.app/tools/timestamp-converter) | Convert Unix timestamps to dates and dates back to Unix time.                 |
+| [cURL to Code](https://dev-mint-dev.vercel.app/tools/curl-to-code)                    | Convert cURL commands to JavaScript, Python and Go code.                      |
+| [Slug Generator](https://dev-mint-dev.vercel.app/tools/slug-generator)                | Turn text into URL-friendly slugs.                                            |
+| [Password Generator](https://dev-mint-dev.vercel.app/tools/password-generator)        | Generate strong random passwords with custom character sets.                  |
+| [Lorem Ipsum Generator](https://dev-mint-dev.vercel.app/tools/lorem-ipsum)            | Generate lorem ipsum placeholder text.                                        |
+| [JSONPath Query](https://dev-mint-dev.vercel.app/tools/jsonpath)                      | Query JSON documents with JSONPath expressions.                               |
 
 The canonical list of tools lives in [`src/config/site.ts`](src/config/site.ts).
 
@@ -85,17 +97,16 @@ src/
 
 ## Adding a new tool
 
-1. Add an entry (title, description, icon, href, keywords) to `tools` in `src/config/site.ts`.
+1. Add an entry (title, description, icon, href, keywords, category) to `tools` in `src/config/site.ts`.
 2. Create the feature component under `src/components/features/`.
 3. Add a page at `src/app/tools/<route>/page.tsx`:
 
 ```tsx
-import type { Metadata } from "next";
 import { MyTool } from "@/components/features/my-tool";
-import { ToolPageLayout } from "@/layout/tool-layout";
+import ToolPageLayout from "@/layout/tool-layout";
 import { toolMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = toolMetadata("/tools/my-tool");
+export const metadata = toolMetadata("/tools/my-tool");
 
 export default function Page() {
   return (

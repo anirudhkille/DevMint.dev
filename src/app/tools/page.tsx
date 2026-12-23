@@ -1,8 +1,6 @@
-import Link from "next/link";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { buildMetadata } from "@/lib/metadata";
 import ToolPageLayout from "@/layout/tool-layout";
-import { tools } from "@/config/site";
+import { ToolsGrid } from "@/components/tools-grid";
 
 export const metadata = buildMetadata({
   title: "All Tools | DevMint",
@@ -13,22 +11,11 @@ export const metadata = buildMetadata({
 
 export default function ToolsPage() {
   return (
-    <ToolPageLayout title="Developer Tools" description="Choose a tool to get started">
-      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        {tools.map((tool) => (
-          <Link key={tool.href} href={tool.href}>
-            <Card className="hover:bg-accent/50 hover:border-accent-foreground/20 h-full transition-all">
-              <CardHeader>
-                <div className="bg-primary/10 mb-3 flex h-12 w-12 items-center justify-center rounded-lg">
-                  <tool.icon className="text-primary h-6 w-6" />
-                </div>
-                <CardTitle>{tool.title}</CardTitle>
-                <CardDescription className="text-sm">{tool.description}</CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
-      </div>
+    <ToolPageLayout
+      title="Developer Tools"
+      description="Browse every tool by category or jump straight in."
+    >
+      <ToolsGrid />
     </ToolPageLayout>
   );
 }

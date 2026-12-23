@@ -2,16 +2,13 @@
 
 import { useState } from "react";
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
+import { useToolShortcuts } from "@/lib/use-tool-shortcuts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  CheckIcon,
-  CopyIcon,
-  ScanText,
-  ArrowLeftRightIcon,
-  AlertCircleIcon,
-} from "lucide-react";
+import { DownloadButton } from "@/components/download-button";
+import { FileDropZone, ToolFileInput } from "@/components/tool-file-input";
+import { CheckIcon, CopyIcon, ScanText, ArrowLeftRightIcon, AlertCircleIcon } from "lucide-react";
 
 function encodeBase64(text: string, urlSafe: boolean): string {
   const bytes = new TextEncoder().encode(text);
@@ -25,11 +22,7 @@ function encodeBase64(text: string, urlSafe: boolean): string {
 }
 
 function decodeBase64(input: string): string {
-  const normalized = input
-    .trim()
-    .replace(/\s+/g, "")
-    .replace(/-/g, "+")
-    .replace(/_/g, "/");
+  const normalized = input.trim().replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
   const padding = (4 - (normalized.length % 4)) % 4;
   const binary = atob(normalized + "=".repeat(padding));
   const bytes = new Uint8Array(binary.length);
@@ -96,6 +89,13 @@ export function Base64Encoder() {
     setError(null);
   };
 
+  useToolShortcuts({
+    onRun: handleAction,
+    onCopy: () => {
+      if (output && !error) void copyOutput();
+    },
+  });
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
@@ -107,16 +107,18 @@ export function Base64Encoder() {
           </Button>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
-            placeholder={
-              mode === "encode"
-                ? "Enter text to encode to Base64..."
-                : "Enter Base64 string to decode..."
-            }
-            className="min-h-[300px] font-mono text-sm"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
+          <FileDropZone onFile={(text) => setInput(text)}>
+            <Textarea
+              placeholder={
+                mode === "encode"
+                  ? "Enter text to encode to Base64..."
+                  : "Enter Base64 string to decode..."
+              }
+              className="min-h-[300px] font-mono text-sm"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+          </FileDropZone>
           <div className="flex flex-wrap gap-2">
             <Button onClick={handleAction} className="gap-2">
               <ScanText className="h-4 w-4" />
@@ -131,6 +133,10 @@ export function Base64Encoder() {
                 URL-safe: {urlSafe ? "On" : "Off"}
               </Button>
             )}
+            <ToolFileInput
+              accept=".txt,.json,.md,.xml,.html,text/plain"
+              onFile={(text) => setInput(text)}
+            />
             <Button onClick={clearAll} variant="outline">
               Clear
             </Button>
@@ -142,19 +148,22 @@ export function Base64Encoder() {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Output</CardTitle>
           {output && !error && (
-            <Button onClick={copyOutput} variant="ghost" size="sm" className="gap-2">
-              {copied ? (
-                <>
-                  <CheckIcon className="h-4 w-4" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <CopyIcon className="h-4 w-4" />
-                  Copy
-                </>
-              )}
-            </Button>
+            <div className="flex items-center gap-1">
+              <DownloadButton value={output} filename="output.txt" mime="text/plain" />
+              <Button onClick={copyOutput} variant="ghost" size="sm" className="gap-2">
+                {copied ? (
+                  <>
+                    <CheckIcon className="h-4 w-4" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <CopyIcon className="h-4 w-4" />
+                    Copy
+                  </>
+                )}
+              </Button>
+            </div>
           )}
         </CardHeader>
         <CardContent>

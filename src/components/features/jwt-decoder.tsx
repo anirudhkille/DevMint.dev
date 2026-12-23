@@ -2,11 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
+import { useToolShortcuts } from "@/lib/use-tool-shortcuts";
 import { AlertCircleIcon, CheckIcon, CopyIcon, KeyRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { DownloadButton } from "@/components/download-button";
+import { FileDropZone, ToolFileInput } from "@/components/tool-file-input";
 
 type DecodedToken = {
   header: unknown;
@@ -14,9 +17,7 @@ type DecodedToken = {
   signature: string;
 };
 
-type DecodeResult =
-  | { token: DecodedToken; error: null }
-  | { token: null; error: string };
+type DecodeResult = { token: DecodedToken; error: null } | { token: null; error: string };
 
 type TokenStatus = {
   label: string;
@@ -31,10 +32,7 @@ const CLAIM_LABELS = {
 
 function decodeBase64Url(value: string) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = normalized.padEnd(
-    normalized.length + ((4 - (normalized.length % 4)) % 4),
-    "="
-  );
+  const padded = normalized.padEnd(normalized.length + ((4 - (normalized.length % 4)) % 4), "=");
   const binary = atob(padded);
   const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
   return new TextDecoder().decode(bytes);
@@ -111,6 +109,20 @@ export function JwtDecoder() {
     }
   }, [token]);
 
+  const output = useMemo(() => {
+    if (!decoded.token) return "";
+
+    return JSON.stringify(
+      {
+        header: decoded.token.header,
+        payload: decoded.token.payload,
+        signature: decoded.token.signature,
+      },
+      null,
+      2
+    );
+  }, [decoded.token]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       if (!decoded.token) {
@@ -132,8 +144,7 @@ export function JwtDecoder() {
       if (typeof nbf === "number" && nbf > now) {
         setStatus({
           label: `Not valid before ${formatTimestamp(nbf)}`,
-          className:
-            "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+          className: "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400",
         });
         return;
       }
@@ -160,6 +171,12 @@ export function JwtDecoder() {
     await copyToClipboard(value, id);
   };
 
+  useToolShortcuts({
+    onCopy: () => {
+      if (output) void copy(output, "output");
+    },
+  });
+
   const decodedToken = decoded.token;
 
   return (
@@ -169,15 +186,20 @@ export function JwtDecoder() {
           <CardTitle className="text-lg">Encoded Token</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Textarea
-            placeholder="Paste a JWT here..."
-            className="min-h-[400px] font-mono text-sm"
-            value={token}
-            onChange={(event) => setToken(event.target.value)}
-          />
-          <Button variant="outline" onClick={() => setToken("")} disabled={!token}>
-            Clear
-          </Button>
+          <FileDropZone onFile={(text) => setToken(text)}>
+            <Textarea
+              placeholder="Paste a JWT here..."
+              className="min-h-[400px] font-mono text-sm"
+              value={token}
+              onChange={(event) => setToken(event.target.value)}
+            />
+          </FileDropZone>
+          <div className="flex flex-wrap gap-2">
+            <ToolFileInput accept=".jwt,.txt,text/plain" onFile={(text) => setToken(text)} />
+            <Button variant="outline" onClick={() => setToken("")} disabled={!token}>
+              Clear
+            </Button>
+          </div>
           <p className="text-muted-foreground text-xs">
             Tokens are decoded locally in your browser. The signature is not verified.
           </p>
@@ -185,8 +207,11 @@ export function JwtDecoder() {
       </Card>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg">Decoded Token</CardTitle>
+          {output && (
+            <DownloadButton value={output} filename="decoded-jwt.json" mime="application/json" />
+          )}
         </CardHeader>
         <CardContent className="space-y-4">
           {decoded.error && (
@@ -206,9 +231,7 @@ export function JwtDecoder() {
           {decodedToken && (
             <div className="space-y-4">
               {status && (
-                <div
-                  className={`rounded-md border p-3 text-sm font-medium ${status.className}`}
-                >
+                <div className={`rounded-md border p-3 text-sm font-medium ${status.className}`}>
                   {status.label}
                 </div>
               )}
@@ -247,7 +270,7 @@ export function JwtDecoder() {
 
               <div className="space-y-2">
                 <h3 className="text-sm font-medium">Signature</h3>
-                <p className="bg-muted text-muted-foreground break-all rounded-md border p-4 font-mono text-xs">
+                <p className="bg-muted text-muted-foreground rounded-md border p-4 font-mono text-xs break-all">
                   {decodedToken.signature || "No signature"}
                 </p>
               </div>
