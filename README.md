@@ -6,7 +6,7 @@ A fast, minimal collection of free developer tools that run entirely in your bro
 
 ## Features
 
-- 30 browser-based tools: image, text, JSON, colors, hashing, QR codes and more
+- 42 browser-based tools: image, text, JSON, colors, hashing, QR codes and more
 - Everything runs client-side - your data never leaves your browser
 - Fast, responsive UI with full dark mode support
 - SEO-optimized pages (metadata, sitemap, robots.txt, JSON-LD structured data)
@@ -46,6 +46,18 @@ A fast, minimal collection of free developer tools that run entirely in your bro
 | [Password Generator](https://dev-mint-dev.vercel.app/tools/password-generator)        | Generate strong random passwords with custom character sets.                  |
 | [Lorem Ipsum Generator](https://dev-mint-dev.vercel.app/tools/lorem-ipsum)            | Generate lorem ipsum placeholder text.                                        |
 | [JSONPath Query](https://dev-mint-dev.vercel.app/tools/jsonpath)                      | Query JSON documents with JSONPath expressions.                               |
+| [URL Encoder / Decoder](https://dev-mint-dev.vercel.app/tools/url-encoder)            | Encode or decode URLs and query string components.                            |
+| [Number Base Converter](https://dev-mint-dev.vercel.app/tools/base-converter)         | Convert numbers between binary, octal, decimal, hex, and more.                |
+| [HTML Entity Encoder / Decoder](https://dev-mint-dev.vercel.app/tools/html-entities)  | Escape HTML characters or decode entities back to text.                       |
+| [Word / Character Counter](https://dev-mint-dev.vercel.app/tools/word-counter)        | Count words, characters, sentences, and reading time live.                    |
+| [HMAC Generator](https://dev-mint-dev.vercel.app/tools/hmac-generator)                | Generate HMAC signatures with SHA-1, SHA-256, SHA-384, or SHA-512.            |
+| [CSS Box Shadow Generator](https://dev-mint-dev.vercel.app/tools/box-shadow-generator) | Build layered CSS box shadows with a live preview.                          |
+| [Border Radius Generator](https://dev-mint-dev.vercel.app/tools/border-radius-generator) | Design rounded corners per corner and copy the CSS.                       |
+| [Image Format Converter](https://dev-mint-dev.vercel.app/tools/image-converter)       | Convert images between PNG, JPEG, and WebP.                                   |
+| [Image to Base64](https://dev-mint-dev.vercel.app/tools/image-to-base64)              | Convert images to Base64 or Data URIs with HTML and CSS snippets.             |
+| [.env File Generator](https://dev-mint-dev.vercel.app/tools/env-generator)            | Build .env files with presets and formatting.                                 |
+| [.gitignore Generator](https://dev-mint-dev.vercel.app/tools/gitignore-generator)     | Generate .gitignore files from common templates.                              |
+| [Markdown Table Generator](https://dev-mint-dev.vercel.app/tools/markdown-table)      | Create Markdown tables visually with column alignment.                        |
 
 The canonical list of tools lives in [`src/config/site.ts`](src/config/site.ts).
 

@@ -33,22 +33,20 @@ export function Header() {
   return (
     <>
       <header className="border-border bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
-        <div className="container flex h-14 items-center px-4 md:px-6">
+        <div className="flex h-14 w-full items-center gap-2 px-4 md:px-6">
           <MobileSidebar />
 
-          <div className="flex items-center gap-6 md:gap-8">
-            <Link href="/" className="flex items-center font-semibold">
-              <div className="flex h-10 w-10 items-center justify-center">
-                <Logo className="h-10 w-10" />
-              </div>
-              <span className="hidden md:inline-block">DevMint</span>
-            </Link>
-          </div>
+          <Link href="/" className="mr-1 flex shrink-0 items-center font-semibold">
+            <div className="flex h-10 w-10 items-center justify-center">
+              <Logo className="h-10 w-10" />
+            </div>
+            <span className="hidden md:inline-block">DevMint</span>
+          </Link>
 
-          <div className="ml-12 flex flex-1 items-center justify-end gap-2">
+          <div className="flex min-w-0 flex-1 items-center justify-center px-2 sm:px-4">
             <Button
               variant="outline"
-              className="bg-muted/50 text-muted-foreground relative h-9 w-full justify-start rounded-md text-sm sm:w-64 md:w-80"
+              className="bg-muted/50 text-muted-foreground relative h-9 w-full max-w-md justify-start rounded-md text-sm"
               onClick={() => setSearchOpen(true)}
             >
               <span className="hidden lg:inline-flex">Search tools...</span>
@@ -57,25 +55,26 @@ export function Header() {
                 <span className="text-xs">{isMac ? "⌘" : "Ctrl"}</span>K
               </kbd>
             </Button>
-            <div className="flex items-center gap-1">
-              <ThemeToggle />
+          </div>
 
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hidden h-9 w-9 justify-center md:flex"
-                asChild
+          <div className="flex shrink-0 items-center gap-1">
+            <ThemeToggle />
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hidden h-9 w-9 justify-center md:flex"
+              asChild
+            >
+              <Link
+                href="https://github.com/anirudhkille/devmint.dev"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <Link
-                  href="https://github.com/anirudhkille/devmint.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                  <span className="sr-only">GitHub</span>
-                </Link>
-              </Button>
-            </div>
+                <GitHubIcon className="h-4 w-4" />
+                <span className="sr-only">GitHub</span>
+              </Link>
+            </Button>
           </div>
         </div>
       </header>

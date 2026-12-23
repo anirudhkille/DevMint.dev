@@ -63,7 +63,7 @@ export default function ToolPageLayout({
 
       {tool && <TrackToolVisit href={tool.href} />}
 
-      <div className="max-w-5xl">
+      <div className="mx-auto w-full max-w-6xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight">{pageTitle}</h1>
           {pageDescription && <p className="text-muted-foreground mt-2">{pageDescription}</p>}
