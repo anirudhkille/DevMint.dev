@@ -31,6 +31,17 @@ import {
   Lock,
   AlignLeft,
   SearchCode,
+  Link2,
+  Binary,
+  CodeXml,
+  TextCursorInput,
+  Square,
+  SquareRoundCorner,
+  Scaling,
+  ImageUp,
+  FileCog,
+  GitBranch,
+  Table,
 } from "lucide-react";
 
 export const siteUrl = "https://dev-mint-dev.vercel.app";
@@ -305,6 +316,125 @@ export const tools = [
     href: "/tools/jsonpath",
     category: "Reference",
     keywords: ["jsonpath", "json query", "json path tester"],
+  },
+  {
+    title: "URL Encoder / Decoder",
+    description:
+      "Encode or decode URLs and query string components safely in your browser.",
+    icon: Link2,
+    href: "/tools/url-encoder",
+    category: "Encode & Hash",
+    keywords: [
+      "url encoder",
+      "url decoder",
+      "percent encoding",
+      "encodeuricomponent",
+      "url encode online",
+    ],
+  },
+  {
+    title: "Number Base Converter",
+    description:
+      "Convert numbers between binary, octal, decimal, hexadecimal, and any base from 2 to 36.",
+    icon: Binary,
+    href: "/tools/base-converter",
+    category: "Convert & Format",
+    keywords: ["base converter", "binary to decimal", "hex converter", "octal converter"],
+  },
+  {
+    title: "HTML Entity Encoder / Decoder",
+    description:
+      "Escape HTML special characters to entities or decode named and numeric entities back to text.",
+    icon: CodeXml,
+    href: "/tools/html-entities",
+    category: "Encode & Hash",
+    keywords: ["html entity encoder", "html decoder", "escape html", "html entities"],
+  },
+  {
+    title: "Word / Character Counter",
+    description:
+      "Count words, characters, sentences, paragraphs, and reading time as you type.",
+    icon: TextCursorInput,
+    href: "/tools/word-counter",
+    category: "Convert & Format",
+    keywords: [
+      "word counter",
+      "character counter",
+      "letter count",
+      "reading time calculator",
+    ],
+  },
+  {
+    title: "HMAC Generator",
+    description:
+      "Generate HMAC signatures with SHA-1, SHA-256, SHA-384, or SHA-512 using a secret key.",
+    icon: ShieldCheck,
+    href: "/tools/hmac-generator",
+    category: "Encode & Hash",
+    keywords: ["hmac generator", "hmac sha256", "message authentication code", "hmac online"],
+  },
+  {
+    title: "CSS Box Shadow Generator",
+    description:
+      "Build layered CSS box shadows visually with live preview and copy-ready CSS code.",
+    icon: Square,
+    href: "/tools/box-shadow-generator",
+    category: "Colors & Images",
+    keywords: ["box shadow generator", "css shadow", "css box shadow", "shadow generator"],
+  },
+  {
+    title: "Border Radius Generator",
+    description:
+      "Design rounded corners with independent control per corner and copy the CSS border-radius.",
+    icon: SquareRoundCorner,
+    href: "/tools/border-radius-generator",
+    category: "Colors & Images",
+    keywords: ["border radius generator", "css border radius", "rounded corners generator"],
+  },
+  {
+    title: "Image Format Converter",
+    description:
+      "Convert images between PNG, JPEG, and WebP with adjustable quality right in your browser.",
+    icon: Scaling,
+    href: "/tools/image-converter",
+    category: "Colors & Images",
+    keywords: ["image converter", "png to jpg", "webp converter", "jpg to png"],
+  },
+  {
+    title: "Image to Base64",
+    description:
+      "Convert any image to a Base64 string or Data URI and copy HTML or CSS snippets.",
+    icon: ImageUp,
+    href: "/tools/image-to-base64",
+    category: "Colors & Images",
+    keywords: ["image to base64", "base64 image encoder", "data uri generator", "image data uri"],
+  },
+  {
+    title: ".env File Generator",
+    description:
+      "Build .env files with presets and formatting, then copy or download them instantly.",
+    icon: FileCog,
+    href: "/tools/env-generator",
+    category: "Generate",
+    keywords: ["env file generator", "dotenv generator", ".env template", "environment variables"],
+  },
+  {
+    title: ".gitignore Generator",
+    description:
+      "Pick from common language, OS, and editor templates to generate a .gitignore file.",
+    icon: GitBranch,
+    href: "/tools/gitignore-generator",
+    category: "Generate",
+    keywords: ["gitignore generator", "gitignore template", ".gitignore file"],
+  },
+  {
+    title: "Markdown Table Generator",
+    description:
+      "Create Markdown tables visually with column alignment and copy the generated Markdown.",
+    icon: Table,
+    href: "/tools/markdown-table",
+    category: "Generate",
+    keywords: ["markdown table generator", "md table", "markdown table builder"],
   },
 ];
 
